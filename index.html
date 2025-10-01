@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bellas - Cosmética Natural y Cuidado de la Piel</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@300;400;500;600&family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="header">
+      <nav class="navbar">
+        <div class="nav-container">
+          <div class="nav-logo">
+            <h1>Bellas</h1>
+            <span>Beauty</span>
+          </div>
+          <ul class="nav-menu">
+            <li><a href="#home">Inicio</a></li>
+            <li><a href="#products">Productos</a></li>
+            <li><a href="#virtual-try">Probador Virtual</a></li>
+            <li><a href="#blog">Blog</a></li>
+            <li><a href="#routine">Mi Rutina</a></li>
+            <li><a href="#contact">Contacto</a></li>
+          </ul>
+          <div class="nav-actions">
+            <button class="search-btn"><i class="fas fa-search"></i></button>
+            <button class="cart-btn" id="cartBtn">
+              <i class="fas fa-shopping-bag"></i>
+              <span class="cart-count" id="cartCount">0</span>
+            </button>
+            <button class="menu-toggle"><i class="fas fa-bars"></i></button>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+      <div class="hero-content">
+        <div class="hero-text">
+          <h2>Descubre tu belleza natural</h2>
+          <p>
+            Productos de cosmética natural formulados con ingredientes
+            cuidadosamente seleccionados para realzar tu belleza única
+          </p>
+          <div class="hero-buttons">
+            <button
+              class="btn-primary"
+              onclick="scrollToSection('mission-vision')"
+            >
+              Nuestra Misión
+            </button>
+            <button
+              class="btn-secondary"
+              onclick="scrollToSection('mission-vision')"
+            >
+              Nuestra Visión
+            </button>
+          </div>
+        </div>
+        <div class="hero-image">
+          <div class="hero-product-showcase">
+            <div class="product-float product-1">
+              <img
+                src="https://images.unsplash.com/photo-1556228720-195a672e8a03?w=200&h=200&fit=crop&crop=face"
+                alt="Serum facial"
+              />
+            </div>
+            <div class="product-float product-2">
+              <img src="img/hidratante.jpg" alt="Crema hidratante" />
+            </div>
+            <div class="product-float product-3">
+              <img src="img/aceite.jpg" alt="Aceite facial" />
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-decoration">
+        <div class="floating-element element-1"></div>
+        <div class="floating-element element-2"></div>
+        <div class="floating-element element-3"></div>
+      </div>
+    </section>
+
+    <!-- Mission & Vision Section -->
+    <section id="mission-vision" class="mission-vision-section">
+      <div class="container">
+        <div class="mission-vision-content">
+          <div class="mission-card">
+            <div class="mission-icon">
+              <i class="fas fa-heart"></i>
+            </div>
+            <h3>Nuestra Misión</h3>
+            <p>
+              Empoderar a cada mujer para que descubra y celebre su belleza
+              natural a través de productos de cosmética natural, seguros y
+              efectivos. Creemos que la verdadera belleza viene de adentro y se
+              refleja en una piel saludable y radiante.
+            </p>
+          </div>
+          <div class="vision-card">
+            <div class="vision-icon">
+              <i class="fas fa-star"></i>
+            </div>
+            <h3>Nuestra Visión</h3>
+            <p>
+              Ser la marca líder en cosmética natural que transforme la
+              industria de la belleza hacia un futuro más sostenible, ético y
+              consciente. Aspiramos a crear un mundo donde la belleza y el
+              bienestar vayan de la mano con el cuidado del planeta.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Product Catalog -->
+    <section id="products" class="products-section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Nuestros Productos</h2>
+          <p>Formulados con ingredientes naturales para cada tipo de piel</p>
+        </div>
+
+        <!-- Filters -->
+        <div class="filters">
+          <div class="filter-group">
+            <label>Tipo de Piel</label>
+            <select id="skinType">
+              <option value="">Todos</option>
+              <option value="seca">Seca</option>
+              <option value="grasa">Grasa</option>
+              <option value="mixta">Mixta</option>
+              <option value="sensible">Sensible</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label>Necesidad</label>
+            <select id="skinNeed">
+              <option value="">Todas</option>
+              <option value="hidratacion">Hidratación</option>
+              <option value="antiedad">Anti-edad</option>
+              <option value="acne">Control de acné</option>
+              <option value="manchas">Manchas</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label>Ingredientes</label>
+            <select id="ingredients">
+              <option value="">Todos</option>
+              <option value="vitamina-c">Vitamina C</option>
+              <option value="acido-hialuronico">Ácido Hialurónico</option>
+              <option value="retinol">Retinol</option>
+              <option value="niacinamida">Niacinamida</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Products Grid -->
+        <div class="products-grid" id="productsGrid">
+          <!-- Products will be dynamically loaded here -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Virtual Try-On -->
+    <section id="virtual-try" class="virtual-try-section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Probador Virtual</h2>
+          <p>
+            Descubre cómo te verías con nuestros productos usando inteligencia
+            artificial
+          </p>
+        </div>
+        <div class="virtual-try-content">
+          <div class="try-on-interface">
+            <div class="face-preview">
+              <div class="face-container">
+                <img
+                  src="https://images.unsplash.com/photo-1494790108755-2616b612b786?w=400&h=400&fit=crop&crop=face"
+                  alt="Tu rostro"
+                  id="faceImage"
+                />
+                <div class="product-overlay" id="productOverlay"></div>
+              </div>
+            </div>
+            <div class="product-selector">
+              <h3>Selecciona un producto</h3>
+              <div class="try-products">
+                <div class="try-product" data-product="foundation">
+                  <img src="img/base natural.jpg" alt="Base" />
+                  <span>Base Natural</span>
+                </div>
+                <div class="try-product" data-product="lipstick">
+                  <img
+                    src="https://images.unsplash.com/photo-1586495777744-4413f21062fa?w=100&h=100&fit=crop"
+                    alt="Labial"
+                  />
+                  <span>Labial Rosa</span>
+                </div>
+                <div class="try-product" data-product="blush">
+                  <img src="img/rubor en polvo.jpg" alt="Rubor" />
+                  <span>Rubor Suave</span>
+                </div>
+              </div>
+              <button class="btn-primary" id="tryProductBtn">
+                Probar Producto
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Blog Section -->
+    <section id="blog" class="blog-section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Consejos de Belleza</h2>
+          <p>
+            Descubre las últimas tendencias y consejos expertos para el cuidado
+            de tu piel
+          </p>
+        </div>
+        <div class="blog-grid">
+          <article class="blog-card featured">
+            <div class="blog-image">
+              <img
+                src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?w=600&h=400&fit=crop"
+                alt="Rutina de skincare"
+              />
+            </div>
+            <div class="blog-content">
+              <span class="blog-category">Skincare</span>
+              <h3>
+                <a
+                  href="https://www.isdin.com/es/blog/rutina-piel-sensible/"
+                  target="_blank"
+                  >La rutina perfecta para pieles sensibles</a
+                >
+              </h3>
+              <p>
+                Descubre los pasos esenciales para cuidar tu piel sensible sin
+                irritarla...
+              </p>
+              <div class="blog-meta">
+                <span><i class="fas fa-calendar"></i> 15 Marzo 2024</span>
+                <span><i class="fas fa-clock"></i> 5 min lectura</span>
+              </div>
+            </div>
+          </article>
+          <article class="blog-card">
+            <div class="blog-image">
+              <img
+                src="https://images.unsplash.com/photo-1596755389378-c31d21fd1273?w=400&h=300&fit=crop"
+                alt="Ingredientes naturales"
+              />
+            </div>
+            <div class="blog-content">
+              <span class="blog-category">Ingredientes</span>
+              <h3>
+                <a
+                  href="https://www.eucerin.com.co/problemas-de-la-piel/piel-envejecida/acido-hialuronico?gad_source=1&gad_campaignid=22559061042&gbraid=0AAAAACzf68uvvfZxYNXXBGRTNO1xbZT9o&gclid=CjwKCAjw_-3GBhAYEiwAjh9fUDQqWSbTPeHgUmoBq7aZe_9nlM8fwWvXbOGj6DpZoMVRAeL2fsF5kRoCzBIQAvD_BwE"
+                  target="_blank"
+                  >Beneficios del ácido hialurónico</a
+                >
+              </h3>
+              <p>
+                Todo lo que necesitas saber sobre este ingrediente estrella...
+              </p>
+              <div class="blog-meta">
+                <span><i class="fas fa-calendar"></i> 12 Marzo 2024</span>
+              </div>
+            </div>
+          </article>
+          <article class="blog-card">
+            <div class="blog-image">
+              <img
+                src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&h=300&fit=crop"
+                alt="Tendencias de belleza"
+              />
+            </div>
+            <div class="blog-content">
+              <span class="blog-category">Tendencias</span>
+              <h3>
+                <a
+                  href="https://rixincosmetics.com/es/blog/tendencias-de-belleza/"
+                  target="_blank"
+                  >Tendencias de belleza 2024</a
+                >
+              </h3>
+              <p>
+                Los looks que dominarán este año en el mundo de la belleza...
+              </p>
+              <div class="blog-meta">
+                <span><i class="fas fa-calendar"></i> 10 Marzo 2024</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skin Routine Quiz -->
+    <section id="routine" class="routine-section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Mi Rutina Personalizada</h2>
+          <p>
+            Responde nuestro cuestionario y descubre la rutina perfecta para tu
+            tipo de piel
+          </p>
+        </div>
+        <div class="quiz-container">
+          <div class="quiz-progress">
+            <div class="progress-bar">
+              <div class="progress-fill" id="quizProgress"></div>
+            </div>
+            <span class="progress-text" id="progressText">Pregunta 1 de 5</span>
+          </div>
+          <div class="quiz-content">
+            <div class="question" id="currentQuestion">
+              <h3>¿Cuál es tu tipo de piel?</h3>
+              <div class="options">
+                <label class="option">
+                  <input type="radio" name="skinType" value="seca" />
+                  <span class="option-content">
+                    <strong>Seca</strong>
+                    <small
+                      >Mi piel se siente tirante y a veces se descama</small
+                    >
+                  </span>
+                </label>
+                <label class="option">
+                  <input type="radio" name="skinType" value="grasa" />
+                  <span class="option-content">
+                    <strong>Grasa</strong>
+                    <small
+                      >Mi piel se ve brillante y tiende a tener poros
+                      dilatados</small
+                    >
+                  </span>
+                </label>
+                <label class="option">
+                  <input type="radio" name="skinType" value="mixta" />
+                  <span class="option-content">
+                    <strong>Mixta</strong>
+                    <small>Zona T grasa, mejillas normales o secas</small>
+                  </span>
+                </label>
+                <label class="option">
+                  <input type="radio" name="skinType" value="sensible" />
+                  <span class="option-content">
+                    <strong>Sensible</strong>
+                    <small
+                      >Mi piel se irrita fácilmente con nuevos productos</small
+                    >
+                  </span>
+                </label>
+              </div>
+            </div>
+          </div>
+          <div class="quiz-actions">
+            <button class="btn-secondary" id="prevBtn" style="display: none">
+              Anterior
+            </button>
+            <button class="btn-primary" id="nextBtn">Siguiente</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Customer Reviews -->
+    <section class="reviews-section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Lo que dicen nuestras clientas</h2>
+          <p>
+            Reseñas reales de mujeres que han transformado su rutina de belleza
+          </p>
+        </div>
+        <div class="reviews-grid">
+          <div class="review-card">
+            <div class="review-header">
+              <img
+                src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&h=80&fit=crop&crop=face"
+                alt="María"
+              />
+              <div class="reviewer-info">
+                <h4>María González</h4>
+                <div class="stars">
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                </div>
+              </div>
+            </div>
+            <p>
+              "El serum de vitamina C ha transformado completamente mi piel. Se
+              ve más luminosa y uniforme. ¡Lo recomiendo 100%!"
+            </p>
+            <div class="review-product">
+              <img src="img/serum.webp" alt="Serum" />
+              <span>Serum Vitamina C</span>
+            </div>
+          </div>
+          <div class="review-card">
+            <div class="review-header">
+              <img
+                src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=80&h=80&fit=crop&crop=face"
+                alt="Ana"
+              />
+              <div class="reviewer-info">
+                <h4>Ana Martínez</h4>
+                <div class="stars">
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                </div>
+              </div>
+            </div>
+            <p>
+              "La crema hidratante es perfecta para mi piel sensible. No causa
+              irritación y deja mi piel súper suave."
+            </p>
+            <div class="review-product">
+              <img src="img/hidratante.jpg" alt="Crema" />
+              <span>Crema Hidratante</span>
+            </div>
+          </div>
+          <div class="review-card">
+            <div class="review-header">
+              <img
+                src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=80&h=80&fit=crop&crop=face"
+                alt="Laura"
+              />
+              <div class="reviewer-info">
+                <h4>Laura Rodríguez</h4>
+                <div class="stars">
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                </div>
+              </div>
+            </div>
+            <p>
+              "El probador virtual es increíble. Pude ver exactamente cómo me
+              quedaría el labial antes de comprarlo."
+            </p>
+            <div class="review-product">
+              <img
+                src="https://images.unsplash.com/photo-1583241800004-6d19644ea8bb?w=60&h=60&fit=crop"
+                alt="Labial"
+              />
+              <span>Labial Rosa Natural</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Contáctanos</h2>
+          <p>¿Tienes alguna pregunta? Nos encantaría escucharte</p>
+        </div>
+        <div class="contact-content">
+          <div class="contact-info">
+            <div class="contact-item">
+              <div class="contact-icon">
+                <i class="fas fa-map-marker-alt"></i>
+              </div>
+              <div class="contact-details">
+                <h4>Dirección</h4>
+                <p>
+                  Av 9 30 44 Los Patios <br />Ciudad Cucuta, Norte de Santander,
+                  Colombia
+                </p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon">
+                <i class="fas fa-phone"></i>
+              </div>
+              <div class="contact-details">
+                <h4>CELULAR</h4>
+                <p>+57 3174954137</p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon">
+                <i class="fas fa-envelope"></i>
+              </div>
+              <div class="contact-details">
+                <h4>Email</h4>
+                <p>patriciajaflo@hotmail.com</p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon">
+                <i class="fas fa-clock"></i>
+              </div>
+              <div class="contact-details">
+                <h4>Horarios</h4>
+                <p>Lun - Vie: 9:00 - 18:00<br />Sáb: 10:00 - 16:00</p>
+              </div>
+            </div>
+          </div>
+          <div class="contact-form-container">
+            <form class="contact-form" id="contactForm">
+              <div class="form-group">
+                <label for="name">Nombre completo *</label>
+                <input type="text" id="name" name="name" required />
+              </div>
+              <div class="form-group">
+                <label for="email">Email *</label>
+                <input type="email" id="email" name="email" required />
+              </div>
+              <div class="form-group">
+                <label for="phone">Teléfono</label>
+                <input type="tel" id="phone" name="phone" />
+              </div>
+              <div class="form-group">
+                <label for="subject">Asunto *</label>
+                <select id="subject" name="subject" required>
+                  <option value="">Selecciona un asunto</option>
+                  <option value="consulta-producto">
+                    Consulta sobre producto
+                  </option>
+                  <option value="soporte-tecnico">Soporte técnico</option>
+                  <option value="devolucion">Devolución</option>
+                  <option value="sugerencia">Sugerencia</option>
+                  <option value="otro">Otro</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="message">Mensaje *</label>
+                <textarea
+                  id="message"
+                  name="message"
+                  rows="5"
+                  required
+                  placeholder="Cuéntanos cómo podemos ayudarte..."
+                ></textarea>
+              </div>
+              <div class="form-group checkbox-group">
+                <label class="checkbox-label">
+                  <input type="checkbox" id="privacy" name="privacy" required />
+                  <span class="checkmark"></span>
+                  Acepto la
+                  <a href="#" class="privacy-link">política de privacidad</a> *
+                </label>
+              </div>
+              <button type="submit" class="btn-primary submit-btn">
+                <i class="fas fa-paper-plane"></i> Enviar Mensaje
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Shopping Cart Modal -->
+    <div class="cart-modal" id="cartModal">
+      <div class="cart-content">
+        <div class="cart-header">
+          <h3>Tu Carrito</h3>
+          <button class="close-cart" id="closeCart">&times;</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+          <!-- Cart items will be dynamically added here -->
+        </div>
+        <div class="cart-footer">
+          <div class="cart-total">
+            <span>Total: $<span id="cartTotal">0.00</span></span>
+          </div>
+          <button class="btn-primary checkout-btn">Proceder al Pago</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <div class="footer-logo">
+              <h3>Bellas Beauty</h3>
+              <p>Belleza natural, ingredientes puros</p>
+            </div>
+          </div>
+          <div class="footer-section">
+            <h4>Productos</h4>
+            <ul>
+              <li><a href="#">Cuidado Facial</a></li>
+              <li><a href="#">Maquillaje</a></li>
+              <li><a href="#">Cuidado Corporal</a></li>
+              <li><a href="#">Accesorios</a></li>
+            </ul>
+          </div>
+          <div class="footer-section">
+            <h4>Ayuda</h4>
+            <ul>
+              <li><a href="#">Contacto</a></li>
+              <li><a href="#">Envíos</a></li>
+              <li><a href="#">Devoluciones</a></li>
+              <li><a href="#">FAQ</a></li>
+            </ul>
+          </div>
+          <div class="footer-section">
+            <h4>Síguenos</h4>
+            <div class="social-links">
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-facebook"></i></a>
+              <a href="#"><i class="fab fa-tiktok"></i></a>
+              <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2024 Bellas Beauty. Todos los derechos reservados.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+    
+    <!-- Chatbase Chatbot Widget -->
+    <script>
+      (function () {
+        if (!window.chatbase || window.chatbase("getState") !== "initialized") {
+          window.chatbase = (...arguments) => {
+            if (!window.chatbase.q) {
+              window.chatbase.q = [];
+            }
+            window.chatbase.q.push(arguments);
+          };
+          window.chatbase = new Proxy(window.chatbase, {
+            get(target, prop) {
+              if (prop === "q") return target.q;
+              return (...args) => target(prop, ...args);
+            },
+          });
+        }
+        const onLoad = function () {
+          const script = document.createElement("script");
+          script.src = "https://www.chatbase.co/embed.min.js";
+          script.id = "jisLiAuivyqctXxRdK2hO";
+          script.domain = "www.chatbase.co";
+          document.body.appendChild(script);
+        };
+        if (document.readyState === "complete") {
+          onLoad();
+        } else {
+          window.addEventListener("load", onLoad);
+        }
+      })();
+    </script>
+  </body>
+</html>
